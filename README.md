@@ -32,8 +32,8 @@ The project aims to support HR teams through data analysis, machine learning pre
 | Data Cleaning & Preprocessing | Completed |
 | Model Development | Completed |
 | Model Evaluation | Completed |
-| Model Explainability | Next |
-| Dashboard Data Preparation | Planned |
+| Model Explainability | Completed |
+| Dashboard Data Preparation | Next |
 | Frontend Development | Planned |
 | Testing & Delivery | Planned |
 
@@ -153,6 +153,63 @@ The original test results at threshold 0.50 remain unchanged.
 - [Model Evaluation Report](reports/model_evaluation_report.md)
 - [Evaluation Metrics](reports/model_evaluation_metrics.json)
 
+## Model Explainability
+
+Model explainability was implemented using the coefficients of the selected Logistic Regression model.
+
+The analysis includes two approaches:
+
+- **Global Explainability:** Identifies influential features across the training dataset.
+- **Individual Explainability:** Identifies factors increasing or decreasing the model's prediction for a specific employee.
+
+### Global Feature Importance
+
+The most influential encoded features included:
+
+| Feature | Importance |
+|---|---:|
+| OverTime_No | 0.928 |
+| TotalWorkingYears | 0.713 |
+| StockOptionLevel | 0.426 |
+| EnvironmentSatisfaction | 0.386 |
+| JobSatisfaction | 0.344 |
+
+Feature importance was calculated using mean absolute contributions on the training dataset.
+
+These values represent model influence, not proven causes of employee attrition.
+
+### Individual Employee Explanations
+
+Individual explanations were successfully generated for all **1,470 employees** in the synthetic dataset.
+
+Each employee record includes:
+
+- Employee number.
+- Predicted attrition probability.
+- Provisional review flag using threshold 0.30.
+- Top five factors increasing predicted attrition.
+- Top five factors decreasing predicted attrition.
+
+The explanations were generated using the trained model and its preprocessing pipeline.
+
+Feature contributions are expressed on the model's log-odds scale rather than as probability percentages.
+
+The generated results include employees used during training and therefore do not represent independent predictions for every employee.
+
+### Generated Files
+
+- `reports/global_feature_importance.csv`
+- `data/processed/employee_explanations.json`
+
+The employee explanations JSON is stored locally and excluded from GitHub through `.gitignore`.
+
+These results will support the future Employee Retention Analysis dashboard.
+
+**Related Files:**
+
+- [Model Explainability Documentation](docs/model_explainability.md)
+- [Model Explainability Report](reports/model_explainability_report.md)
+
 ## Project Documentation
 
 - [Project Overview](docs/project_overview.md)
@@ -171,20 +228,24 @@ The original test results at threshold 0.50 remain unchanged.
 
 ## Current Status
 
-The Exploratory Data Analysis, Data Preparation, Model Development, and Model Evaluation phases are complete.
+The Exploratory Data Analysis, Data Preparation, Model Development, Model Evaluation, and Model Explainability phases are complete.
 
-Three machine learning models have been trained and compared, with Logistic Regression selected as the candidate model.
+Three machine learning models were trained and compared, with Logistic Regression selected as the candidate model.
 
-The model achieved **87.4% accuracy** and **36.2% recall** on the held-out test dataset. Its low recall is an important limitation.
+The model achieved **87.4% accuracy** and **36.2% recall** on the held-out test dataset. Its low recall remains an important limitation.
 
-A provisional classification threshold of 0.30 was selected using training-data cross-validation to prioritize recall.
+A provisional classification threshold of 0.30 was selected using training-data cross-validation.
 
-The next phase is **Model Explainability**, where we will analyze the features associated with model predictions.
+Global feature importance and individual explanations have been generated for all 1,470 employees.
 
-The interactive HR dashboard will be developed in later phases.
+The next phase is **Dashboard Data Preparation**, where the analysis results, model predictions, and employee explanations will be organized into datasets ready for the interactive HR dashboard.
+
+Frontend development and final testing will follow.
 
 ## Dataset Limitations
 
 The dataset is synthetic. Findings and predictions should not be treated as validated conclusions about real employees.
 
 The planned system is intended to support HR decisions, not automate them.
+
+Model explanations describe statistical associations and model behavior, not causal relationships.
