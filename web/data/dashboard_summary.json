@@ -1,0 +1,369 @@
+{
+  "kpis": {
+    "total_employees": 1470,
+    "left_employees": 237,
+    "stayed_employees": 1233,
+    "attrition_rate": 16.12,
+    "avg_monthly_income": 6502.93
+  },
+  "charts": {
+    "by_department": [
+      {
+        "name": "Human Resources",
+        "total": 63,
+        "left": 12,
+        "stayed": 51,
+        "attrition_rate": 19.05,
+        "avg_monthly_income": 6654.51
+      },
+      {
+        "name": "Research & Development",
+        "total": 961,
+        "left": 133,
+        "stayed": 828,
+        "attrition_rate": 13.84,
+        "avg_monthly_income": 6281.25
+      },
+      {
+        "name": "Sales",
+        "total": 446,
+        "left": 92,
+        "stayed": 354,
+        "attrition_rate": 20.63,
+        "avg_monthly_income": 6959.17
+      }
+    ],
+    "by_overtime": [
+      {
+        "name": "No",
+        "total": 1054,
+        "left": 110,
+        "stayed": 944,
+        "attrition_rate": 10.44,
+        "avg_monthly_income": 6484.93
+      },
+      {
+        "name": "Yes",
+        "total": 416,
+        "left": 127,
+        "stayed": 289,
+        "attrition_rate": 30.53,
+        "avg_monthly_income": 6548.55
+      }
+    ],
+    "by_job_satisfaction": [
+      {
+        "name": "1",
+        "total": 289,
+        "left": 66,
+        "stayed": 223,
+        "attrition_rate": 22.84,
+        "avg_monthly_income": 6561.57
+      },
+      {
+        "name": "2",
+        "total": 280,
+        "left": 46,
+        "stayed": 234,
+        "attrition_rate": 16.43,
+        "avg_monthly_income": 6527.33
+      },
+      {
+        "name": "3",
+        "total": 442,
+        "left": 73,
+        "stayed": 369,
+        "attrition_rate": 16.52,
+        "avg_monthly_income": 6480.5
+      },
+      {
+        "name": "4",
+        "total": 459,
+        "left": 52,
+        "stayed": 407,
+        "attrition_rate": 11.33,
+        "avg_monthly_income": 6472.73
+      }
+    ],
+    "by_job_role": [
+      {
+        "name": "Healthcare Representative",
+        "total": 131,
+        "left": 9,
+        "stayed": 122,
+        "attrition_rate": 6.87,
+        "avg_monthly_income": 7528.76
+      },
+      {
+        "name": "Human Resources",
+        "total": 52,
+        "left": 12,
+        "stayed": 40,
+        "attrition_rate": 23.08,
+        "avg_monthly_income": 4235.75
+      },
+      {
+        "name": "Laboratory Technician",
+        "total": 259,
+        "left": 62,
+        "stayed": 197,
+        "attrition_rate": 23.94,
+        "avg_monthly_income": 3237.17
+      },
+      {
+        "name": "Manager",
+        "total": 102,
+        "left": 5,
+        "stayed": 97,
+        "attrition_rate": 4.9,
+        "avg_monthly_income": 17181.68
+      },
+      {
+        "name": "Manufacturing Director",
+        "total": 145,
+        "left": 10,
+        "stayed": 135,
+        "attrition_rate": 6.9,
+        "avg_monthly_income": 7295.14
+      },
+      {
+        "name": "Research Director",
+        "total": 80,
+        "left": 2,
+        "stayed": 78,
+        "attrition_rate": 2.5,
+        "avg_monthly_income": 16033.55
+      },
+      {
+        "name": "Research Scientist",
+        "total": 292,
+        "left": 47,
+        "stayed": 245,
+        "attrition_rate": 16.1,
+        "avg_monthly_income": 3239.97
+      },
+      {
+        "name": "Sales Executive",
+        "total": 326,
+        "left": 57,
+        "stayed": 269,
+        "attrition_rate": 17.48,
+        "avg_monthly_income": 6924.28
+      },
+      {
+        "name": "Sales Representative",
+        "total": 83,
+        "left": 33,
+        "stayed": 50,
+        "attrition_rate": 39.76,
+        "avg_monthly_income": 2626.0
+      }
+    ],
+    "by_work_life_balance": [
+      {
+        "name": "1",
+        "total": 80,
+        "left": 25,
+        "stayed": 55,
+        "attrition_rate": 31.25,
+        "avg_monthly_income": 5887.14
+      },
+      {
+        "name": "2",
+        "total": 344,
+        "left": 58,
+        "stayed": 286,
+        "attrition_rate": 16.86,
+        "avg_monthly_income": 6461.81
+      },
+      {
+        "name": "3",
+        "total": 893,
+        "left": 127,
+        "stayed": 766,
+        "attrition_rate": 14.22,
+        "avg_monthly_income": 6532.23
+      },
+      {
+        "name": "4",
+        "total": 153,
+        "left": 27,
+        "stayed": 126,
+        "attrition_rate": 17.65,
+        "avg_monthly_income": 6746.35
+      }
+    ],
+    "by_job_level": [
+      {
+        "name": "1",
+        "total": 543,
+        "left": 143,
+        "stayed": 400,
+        "attrition_rate": 26.34,
+        "avg_monthly_income": 2786.92
+      },
+      {
+        "name": "2",
+        "total": 534,
+        "left": 52,
+        "stayed": 482,
+        "attrition_rate": 9.74,
+        "avg_monthly_income": 5502.28
+      },
+      {
+        "name": "3",
+        "total": 218,
+        "left": 32,
+        "stayed": 186,
+        "attrition_rate": 14.68,
+        "avg_monthly_income": 9817.25
+      },
+      {
+        "name": "4",
+        "total": 106,
+        "left": 5,
+        "stayed": 101,
+        "attrition_rate": 4.72,
+        "avg_monthly_income": 15503.78
+      },
+      {
+        "name": "5",
+        "total": 69,
+        "left": 5,
+        "stayed": 64,
+        "attrition_rate": 7.25,
+        "avg_monthly_income": 19191.83
+      }
+    ]
+  },
+  "global_feature_importance": [
+    {
+      "feature": "cat__OverTime_No",
+      "importance": 0.9278
+    },
+    {
+      "feature": "num__TotalWorkingYears",
+      "importance": 0.7128
+    },
+    {
+      "feature": "num__StockOptionLevel",
+      "importance": 0.4258
+    },
+    {
+      "feature": "num__EnvironmentSatisfaction",
+      "importance": 0.3863
+    },
+    {
+      "feature": "num__JobSatisfaction",
+      "importance": 0.3438
+    },
+    {
+      "feature": "cat__Department_Research & Development",
+      "importance": 0.3282
+    },
+    {
+      "feature": "num__JobInvolvement",
+      "importance": 0.3191
+    },
+    {
+      "feature": "num__NumCompaniesWorked",
+      "importance": 0.3184
+    },
+    {
+      "feature": "num__YearsSinceLastPromotion",
+      "importance": 0.3066
+    },
+    {
+      "feature": "num__DistanceFromHome",
+      "importance": 0.3044
+    },
+    {
+      "feature": "num__JobLevel",
+      "importance": 0.2821
+    },
+    {
+      "feature": "num__YearsInCurrentRole",
+      "importance": 0.2384
+    },
+    {
+      "feature": "num__YearsAtCompany",
+      "importance": 0.2377
+    },
+    {
+      "feature": "cat__JobRole_Laboratory Technician",
+      "importance": 0.2152
+    },
+    {
+      "feature": "num__YearsWithCurrManager",
+      "importance": 0.2125
+    },
+    {
+      "feature": "num__IsEarlyTenure",
+      "importance": 0.2068
+    },
+    {
+      "feature": "num__WorkLifeBalance",
+      "importance": 0.2016
+    },
+    {
+      "feature": "cat__BusinessTravel_Travel_Rarely",
+      "importance": 0.1569
+    },
+    {
+      "feature": "cat__BusinessTravel_Non-Travel",
+      "importance": 0.1333
+    },
+    {
+      "feature": "cat__JobRole_Research Director",
+      "importance": 0.1283
+    },
+    {
+      "feature": "cat__OverTime_Yes",
+      "importance": 0.1228
+    },
+    {
+      "feature": "cat__BusinessTravel_Travel_Frequently",
+      "importance": 0.1181
+    },
+    {
+      "feature": "cat__JobRole_Sales Representative",
+      "importance": 0.0728
+    },
+    {
+      "feature": "cat__JobRole_Healthcare Representative",
+      "importance": 0.0707
+    },
+    {
+      "feature": "cat__Department_Sales",
+      "importance": 0.0558
+    },
+    {
+      "feature": "cat__JobRole_Sales Executive",
+      "importance": 0.0545
+    },
+    {
+      "feature": "cat__JobRole_Manufacturing Director",
+      "importance": 0.0532
+    },
+    {
+      "feature": "cat__JobRole_Manager",
+      "importance": 0.0427
+    },
+    {
+      "feature": "cat__JobRole_Human Resources",
+      "importance": 0.0212
+    },
+    {
+      "feature": "num__MonthlyIncome",
+      "importance": 0.0183
+    },
+    {
+      "feature": "cat__Department_Human Resources",
+      "importance": 0.008
+    },
+    {
+      "feature": "cat__JobRole_Research Scientist",
+      "importance": 0.0006
+    }
+  ]
+}
