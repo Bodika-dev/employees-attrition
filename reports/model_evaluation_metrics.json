@@ -1,0 +1,19 @@
+{
+    "model": "Logistic Regression",
+    "test_samples": 294,
+    "threshold": 0.5,
+    "metrics": {
+        "accuracy": 0.8741496598639455,
+        "precision": 0.7083333333333334,
+        "recall": 0.3617021276595745,
+        "f1_score": 0.4788732394366197,
+        "roc_auc": 0.7898182444655009,
+        "pr_auc": 0.5779244275267941
+    },
+    "confusion_matrix": {
+        "TN": 240,
+        "FP": 7,
+        "FN": 30,
+        "TP": 17
+    }
+}
