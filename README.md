@@ -31,8 +31,8 @@ The project aims to support HR teams through data analysis, machine learning pre
 | Data Understanding & EDA | Completed |
 | Data Cleaning & Preprocessing | Completed |
 | Model Development | Completed |
-| Model Evaluation | Next |
-| Model Explainability | Planned |
+| Model Evaluation | Completed |
+| Model Explainability | Next |
 | Dashboard Data Preparation | Planned |
 | Frontend Development | Planned |
 | Testing & Delivery | Planned |
@@ -94,7 +94,7 @@ Its tuned cross-validation results were:
 - **Recall:** 0.421
 - **ROC-AUC:** 0.834
 
-The tuned model improved precision but reduced recall compared with the initial configuration. This trade-off will be reviewed during Model Evaluation.
+The tuned model improved precision but reduced recall compared with the initial configuration.
 
 The candidate model and its preprocessing pipeline were saved locally as `models/attrition_pipeline.joblib`.
 
@@ -104,6 +104,54 @@ The candidate model and its preprocessing pipeline were saved locally as `models
 
 - [Model Development Documentation](docs/model_development.md)
 - [Model Development Report](reports/model_development_report.md)
+
+## Model Evaluation
+
+The selected Logistic Regression model was evaluated on **294 held-out test samples**, using the default classification threshold of 0.50.
+
+### Test Results
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.874 |
+| Precision | 0.708 |
+| Recall | 0.362 |
+| F1-score | 0.479 |
+| ROC-AUC | 0.790 |
+| Average Precision | 0.578 |
+
+### Confusion Matrix
+
+| Actual / Predicted | Stayed (No) | Left (Yes) |
+|---|---:|---:|
+| Stayed (No) | 240 | 7 |
+| Left (Yes) | 30 | 17 |
+
+The model correctly classified 257 out of 294 employees.
+
+However, it identified only 17 of the 47 employees who actually left. This demonstrates that **recall remains a significant limitation**, despite the relatively high accuracy.
+
+### Threshold Experiment
+
+An additional threshold experiment was performed using training-data cross-validation.
+
+A classification threshold of **0.30** was selected provisionally to prioritize recall.
+
+At this threshold, the training cross-validation results were:
+
+- **Precision:** 0.535
+- **Recall:** 0.600
+- **F1-score:** 0.566
+
+This setting has **not been independently validated** on a new held-out test dataset.
+
+The original test results at threshold 0.50 remain unchanged.
+
+**Related Files:**
+
+- [Model Evaluation Documentation](docs/model_evaluation.md)
+- [Model Evaluation Report](reports/model_evaluation_report.md)
+- [Evaluation Metrics](reports/model_evaluation_metrics.json)
 
 ## Project Documentation
 
@@ -123,13 +171,15 @@ The candidate model and its preprocessing pipeline were saved locally as `models
 
 ## Current Status
 
-The Exploratory Data Analysis, Data Preparation, and Model Development phases are complete.
+The Exploratory Data Analysis, Data Preparation, Model Development, and Model Evaluation phases are complete.
 
-Three machine learning models have been trained, compared, and tuned using cross-validation.
+Three machine learning models have been trained and compared, with Logistic Regression selected as the candidate model.
 
-Logistic Regression is currently the leading candidate based on the tuned F1-score.
+The model achieved **87.4% accuracy** and **36.2% recall** on the held-out test dataset. Its low recall is an important limitation.
 
-The next phase is **Model Evaluation**, where the selected model will be tested on the held-out test dataset. Classification performance, prediction errors, and the precision–recall trade-off will be examined before finalizing the model.
+A provisional classification threshold of 0.30 was selected using training-data cross-validation to prioritize recall.
+
+The next phase is **Model Explainability**, where we will analyze the features associated with model predictions.
 
 The interactive HR dashboard will be developed in later phases.
 
