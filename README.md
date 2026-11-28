@@ -33,8 +33,8 @@ The project aims to support HR teams through data analysis, machine learning pre
 | Model Development | Completed |
 | Model Evaluation | Completed |
 | Model Explainability | Completed |
-| Dashboard Data Preparation | Next |
-| Frontend Development | Planned |
+| Dashboard Data Preparation | Completed |
+| Frontend Development | Next |
 | Testing & Delivery | Planned |
 
 ## Exploratory Data Analysis
@@ -85,7 +85,7 @@ Hyperparameter tuning was performed using GridSearchCV, with F1-score as the opt
 | Decision Tree | 0.364 | 0.406 |
 | Random Forest | 0.476 | 0.494 |
 
-**Logistic Regression** achieved the highest tuned cross-validation F1-score and was selected as the candidate model for further evaluation.
+**Logistic Regression** achieved the highest tuned cross-validation F1-score and was selected as the candidate model.
 
 Its tuned cross-validation results were:
 
@@ -96,7 +96,7 @@ Its tuned cross-validation results were:
 
 The tuned model improved precision but reduced recall compared with the initial configuration.
 
-The candidate model and its preprocessing pipeline were saved locally as `models/attrition_pipeline.joblib`.
+The candidate model and preprocessing pipeline were saved locally as `models/attrition_pipeline.joblib`.
 
 **Note:** These are training cross-validation results, not final test performance.
 
@@ -180,7 +180,7 @@ These values represent model influence, not proven causes of employee attrition.
 
 ### Individual Employee Explanations
 
-Individual explanations were successfully generated for all **1,470 employees** in the synthetic dataset.
+Individual explanations were generated for all **1,470 employees** in the synthetic dataset.
 
 Each employee record includes:
 
@@ -190,25 +190,71 @@ Each employee record includes:
 - Top five factors increasing predicted attrition.
 - Top five factors decreasing predicted attrition.
 
-The explanations were generated using the trained model and its preprocessing pipeline.
-
 Feature contributions are expressed on the model's log-odds scale rather than as probability percentages.
 
 The generated results include employees used during training and therefore do not represent independent predictions for every employee.
 
-### Generated Files
+**Generated Files:**
 
 - `reports/global_feature_importance.csv`
 - `data/processed/employee_explanations.json`
-
-The employee explanations JSON is stored locally and excluded from GitHub through `.gitignore`.
-
-These results will support the future Employee Retention Analysis dashboard.
 
 **Related Files:**
 
 - [Model Explainability Documentation](docs/model_explainability.md)
 - [Model Explainability Report](reports/model_explainability_report.md)
+
+## Dashboard Data Preparation
+
+Dashboard data preparation has been completed to support a static frontend without a backend API or database.
+
+Two JSON files were generated from the cleaned dataset, model predictions, and explainability results.
+
+### Dashboard Summary
+
+**File:** `web/data/dashboard_summary.json`
+
+Includes:
+
+- Total employees, employees who left, and attrition rate.
+- Average monthly income.
+- Attrition statistics by department and overtime.
+- Job satisfaction and work-life balance analysis.
+- Attrition statistics by job role and job level.
+- Global feature importance.
+
+### Employee Retention Analysis
+
+**File:** `web/data/employees.json`
+
+Contains **1,470 employee records** with:
+
+- Employee number and job details.
+- Department, income, and experience.
+- Satisfaction and overtime information.
+- Predicted attrition probability.
+- Provisional review flag.
+- Top five increasing and decreasing prediction factors.
+
+Employees are sorted by predicted attrition probability to support the future employee risk list.
+
+### Preparation Results
+
+| Item | Result |
+|---|---:|
+| Total Employees | 1,470 |
+| Attrition Rate | 16.12% |
+| Employee Records Generated | 1,470 |
+| Dashboard JSON Files | 2 |
+
+The data was successfully generated and validated using `src/analytics/prepare_dashboard.py`.
+
+The frontend will load the generated JSON files directly without requiring live model inference.
+
+**Related Files:**
+
+- [Dashboard Data Preparation Documentation](docs/dashboard_data_preparation.md)
+- [Dashboard Data Preparation Report](reports/dashboard_data_preparation_report.md)
 
 ## Project Documentation
 
@@ -228,19 +274,19 @@ These results will support the future Employee Retention Analysis dashboard.
 
 ## Current Status
 
-The Exploratory Data Analysis, Data Preparation, Model Development, Model Evaluation, and Model Explainability phases are complete.
+The Exploratory Data Analysis, Data Preparation, Model Development, Model Evaluation, Model Explainability, and Dashboard Data Preparation phases are complete.
 
-Three machine learning models were trained and compared, with Logistic Regression selected as the candidate model.
+Logistic Regression was selected as the candidate model.
 
 The model achieved **87.4% accuracy** and **36.2% recall** on the held-out test dataset. Its low recall remains an important limitation.
 
 A provisional classification threshold of 0.30 was selected using training-data cross-validation.
 
-Global feature importance and individual explanations have been generated for all 1,470 employees.
+Global and individual model explanations were generated, and dashboard-ready JSON files were created for all 1,470 employees.
 
-The next phase is **Dashboard Data Preparation**, where the analysis results, model predictions, and employee explanations will be organized into datasets ready for the interactive HR dashboard.
+The next phase is **Frontend Development**, where the HR Analytics Dashboard and Employee Retention Analysis interfaces will be implemented.
 
-Frontend development and final testing will follow.
+Final testing and delivery will follow.
 
 ## Dataset Limitations
 
@@ -249,3 +295,5 @@ The dataset is synthetic. Findings and predictions should not be treated as vali
 The planned system is intended to support HR decisions, not automate them.
 
 Model explanations describe statistical associations and model behavior, not causal relationships.
+
+The dashboard predictions include training records and are intended for educational demonstration only.
