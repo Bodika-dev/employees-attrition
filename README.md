@@ -6,6 +6,8 @@ A data science and machine learning project designed to analyze employee attriti
 
 The project aims to support HR teams through data analysis, machine learning predictions, and an interactive dashboard.
 
+The interactive frontend is presented as **PULSE — HR Analytics**.
+
 ## Project Objectives
 
 - Explore employee data and identify attrition patterns.
@@ -34,8 +36,8 @@ The project aims to support HR teams through data analysis, machine learning pre
 | Model Evaluation | Completed |
 | Model Explainability | Completed |
 | Dashboard Data Preparation | Completed |
-| Frontend Development | Next |
-| Testing & Delivery | Planned |
+| Frontend Development | Completed |
+| Testing & Delivery | In Progress |
 
 ## Exploratory Data Analysis
 
@@ -236,7 +238,7 @@ Contains **1,470 employee records** with:
 - Provisional review flag.
 - Top five increasing and decreasing prediction factors.
 
-Employees are sorted by predicted attrition probability to support the future employee risk list.
+Employees are sorted by predicted attrition probability to support the employee risk list.
 
 ### Preparation Results
 
@@ -247,14 +249,113 @@ Employees are sorted by predicted attrition probability to support the future em
 | Employee Records Generated | 1,470 |
 | Dashboard JSON Files | 2 |
 
-The data was successfully generated and validated using `src/analytics/prepare_dashboard.py`.
-
-The frontend will load the generated JSON files directly without requiring live model inference.
+The data was generated and validated using `src/analytics/prepare_dashboard.py`.
 
 **Related Files:**
 
 - [Dashboard Data Preparation Documentation](docs/dashboard_data_preparation.md)
 - [Dashboard Data Preparation Report](reports/dashboard_data_preparation_report.md)
+
+## Frontend Development — PULSE
+
+**PULSE — HR Analytics** is a responsive web dashboard built to present workforce analytics, employee attrition predictions, and model explanations in an accessible interface.
+
+The frontend uses precomputed JSON files and does not require a backend API, database, or user login.
+
+### 1. Overview Dashboard
+
+The Overview page provides:
+
+- Workforce KPIs and attrition statistics.
+- Department-level comparisons.
+- Overtime analysis.
+- Job satisfaction and work-life balance insights.
+- Interactive charts.
+- Global model feature importance.
+
+### 2. Retention Lab
+
+The Retention Lab provides:
+
+- Employee search and filtering.
+- Employee lists ordered by predicted attrition probability.
+- Top employee risk selections.
+- Individual employee profiles.
+- Predicted attrition probabilities and review flags.
+- Factors increasing and decreasing model predictions.
+
+The review flags are intended for demonstration only and should not be interpreted as employment decisions.
+
+### Frontend Technologies
+
+- React
+- Vite
+- Tailwind CSS
+- Recharts
+- Lucide Icons
+- JavaScript
+
+### Frontend Structure
+
+```text
+web/
+├── data/
+│   ├── dashboard_summary.json
+│   └── employees.json
+└── frontend/
+    ├── public/
+    ├── src/
+    │   ├── components/
+    │   ├── pages/
+    │   │   ├── Overview.jsx
+    │   │   └── RetentionLab.jsx
+    │   ├── App.jsx
+    │   ├── index.css
+    │   └── main.jsx
+    ├── index.html
+    ├── package.json
+    └── vite.config.js
+```
+
+### Run Locally
+
+**Requirements:** Node.js and npm.
+
+From the repository root:
+
+```bash
+cd web/frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed in the terminal, usually:
+
+`http://localhost:5173/`
+
+On Windows PowerShell, `npm.cmd` can be used instead of `npm` if script execution is restricted.
+
+### Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+Vite generates the production files in `web/frontend/dist/`.
+
+The frontend is configured to include the JSON files from `web/data/` in the production build.
+
+### Frontend Verification
+
+- The development server was started successfully.
+- Dashboard and employee data were displayed locally.
+- The production build completed successfully.
+- Both JSON data files were confirmed in the generated production directory.
+
+A JavaScript bundle-size warning was reported during the build. It does not prevent compilation, but bundle optimization may be considered in future improvements.
+
+Final deployment and end-to-end verification remain part of Testing & Delivery.
 
 ## Project Documentation
 
@@ -264,19 +365,43 @@ The frontend will load the generated JSON files directly without requiring live 
 
 ## Tools & Technologies
 
+### Data Science & Machine Learning
+
 - Python
 - Pandas
+- NumPy
 - Matplotlib
 - Scikit-learn
 - Joblib
 - Jupyter Notebook
+
+### Frontend
+
+- React
+- Vite
+- Tailwind CSS
+- Recharts
+- Lucide Icons
+
+### Development & Version Control
+
+- VS Code
 - Git & GitHub
+- Node.js & npm
 
 ## Current Status
 
-The Exploratory Data Analysis, Data Preparation, Model Development, Model Evaluation, Model Explainability, and Dashboard Data Preparation phases are complete.
+The following project phases are complete:
 
-Logistic Regression was selected as the candidate model.
+- Exploratory Data Analysis.
+- Data Preparation and Feature Engineering.
+- Model Development.
+- Model Evaluation.
+- Model Explainability.
+- Dashboard Data Preparation.
+- Frontend Development.
+
+Three machine learning models were trained and compared, with Logistic Regression selected as the candidate model.
 
 The model achieved **87.4% accuracy** and **36.2% recall** on the held-out test dataset. Its low recall remains an important limitation.
 
@@ -284,16 +409,18 @@ A provisional classification threshold of 0.30 was selected using training-data 
 
 Global and individual model explanations were generated, and dashboard-ready JSON files were created for all 1,470 employees.
 
-The next phase is **Frontend Development**, where the HR Analytics Dashboard and Employee Retention Analysis interfaces will be implemented.
+The **PULSE frontend** has been implemented, and its production build completed successfully.
 
-Final testing and delivery will follow.
+The current phase is **Testing & Delivery**, including final functional verification, deployment, and documentation review.
 
 ## Dataset Limitations
 
 The dataset is synthetic. Findings and predictions should not be treated as validated conclusions about real employees.
 
-The planned system is intended to support HR decisions, not automate them.
+The system is intended for educational demonstration and to illustrate HR analytics concepts, not for making or automating real employment decisions.
 
 Model explanations describe statistical associations and model behavior, not causal relationships.
 
-The dashboard predictions include training records and are intended for educational demonstration only.
+Dashboard predictions include training records and are not independently validated for every employee.
+
+The provisional classification threshold requires further independent validation before any real-world use.
